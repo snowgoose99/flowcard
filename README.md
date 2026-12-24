@@ -16,6 +16,10 @@
   <strong>Turn Dify (<code>.yml</code>) &amp; n8n (<code>.json</code>) workflows into clean architecture posters, security audit reports &amp; handover docs — 100% local in your browser.</strong>
 </p>
 
+<p>
+  <a href="https://snowgoose99.github.io/flowcard/"><strong>🚀 Live Demo</strong></a>
+</p>
+
 <br />
 
 <img src="./docs/assets/cover.png" alt="FlowCard Cover Preview" width="100%" />

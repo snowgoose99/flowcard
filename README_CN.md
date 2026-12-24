@@ -16,6 +16,10 @@
   <strong>将 Dify（<code>.yml</code>）与 n8n（<code>.json</code>）工作流一键转化为极简架构海报、安全体检报告与交接说明书 — 100% 浏览器本地离线运行。</strong>
 </p>
 
+<p>
+  <a href="https://snowgoose99.github.io/flowcard/"><strong>🚀 在线体验（Live Demo）</strong></a>
+</p>
+
 <br />
 
 <img src="./docs/assets/cover.png" alt="FlowCard 封面展示图" width="100%" />
