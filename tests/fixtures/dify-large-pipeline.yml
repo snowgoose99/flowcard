@@ -1,0 +1,96 @@
+app:
+  name: 多阶段内容质检与发布流水线（14 节点折叠测试）
+  description: 验证超过 12 个节点时的自动蛇形排版、次要节点折叠徽章及无风险安全体检通过状态
+  mode: workflow
+version: 0.1.5
+workflow:
+  graph:
+    nodes:
+      - id: s1
+        data:
+          type: start
+          title: 稿件提交通道
+          variables:
+            - variable: article_id
+      - id: s2
+        data:
+          type: code
+          title: Markdown 格式标准化
+          code_language: python3
+      - id: s3
+        data:
+          type: knowledge-retrieval
+          title: 品牌术语库检索
+          dataset_ids: [brand-glossary]
+      - id: s4
+        data:
+          type: llm
+          title: 事实一致性初审
+          model: { name: gpt-4o-mini }
+      - id: s5
+        data:
+          type: llm
+          title: 语气与风格润色
+          model: { name: claude-3-5-sonnet }
+      - id: s6
+        data:
+          type: if-else
+          title: 合规风险分流
+      - id: s7
+        data:
+          type: code
+          title: 生成 SEO 摘要标签
+          code_language: python3
+      - id: s8
+        data:
+          type: llm
+          title: 英文双语摘要翻译
+          model: { name: gpt-4o-mini }
+      - id: s9
+        data:
+          type: http-request
+          title: 同步至 CMS 草稿箱
+          method: POST
+          url: "https://cms.example.com/api/v1/drafts"
+          headers: "Authorization: Bearer {{CMS_API_TOKEN}}"
+      - id: s10
+        data:
+          type: code
+          title: 生成社媒配图提示词
+          code_language: python3
+      - id: s11
+        data:
+          type: http-request
+          title: 触发静态站点预构建
+          method: POST
+          url: "https://ci.example.com/hooks/rebuild"
+          headers: "Authorization: Bearer {{CI_HOOK_TOKEN}}"
+      - id: s12
+        data:
+          type: code
+          title: 写入发布审计日志
+          code_language: python3
+      - id: s13
+        data:
+          type: http-request
+          title: 通知内容团队频道
+          method: POST
+          url: "{{TEAM_NOTIFY_WEBHOOK}}"
+      - id: s14
+        data:
+          type: end
+          title: 返回发布结果回执
+    edges:
+      - { id: e1, source: s1, target: s2 }
+      - { id: e2, source: s2, target: s3 }
+      - { id: e3, source: s3, target: s4 }
+      - { id: e4, source: s4, target: s5 }
+      - { id: e5, source: s5, target: s6 }
+      - { id: e6, source: s6, target: s7, sourceHandle: "true" }
+      - { id: e7, source: s7, target: s8 }
+      - { id: e8, source: s8, target: s9 }
+      - { id: e9, source: s9, target: s10 }
+      - { id: e10, source: s10, target: s11 }
+      - { id: e11, source: s11, target: s12 }
+      - { id: e12, source: s12, target: s13 }
+      - { id: e13, source: s13, target: s14 }

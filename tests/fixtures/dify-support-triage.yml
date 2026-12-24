@@ -1,0 +1,91 @@
+app:
+  name: 跨境工单智能分流与告警流（测试样例）
+  description: 用于验证 Dify DSL 解析、敏感信息扫描与脱敏文件导出
+  mode: workflow
+version: 0.1.5
+workflow:
+  graph:
+    nodes:
+      - id: node-start
+        data:
+          type: start
+          title: 工单接入 · Webhook
+          variables:
+            - variable: ticket_id
+            - variable: customer_email
+            - variable: message
+      - id: node-rag
+        data:
+          type: knowledge-retrieval
+          title: 售后政策知识库检索
+          dataset_ids:
+            - ds-refund-policy
+            - ds-shipping-faq
+          retrieval_mode: multiple
+      - id: node-llm
+        data:
+          type: llm
+          title: 情绪与紧急度判定
+          model:
+            provider: openai
+            name: gpt-4o-mini
+          prompt_template:
+            - role: system
+              text: "Analyze customer ticket urgency and draft reply. Escalation contact: ops-oncall@acme-internal.io"
+      - id: node-if
+        data:
+          type: if-else
+          title: 高优投诉分支路由
+          cases:
+            - case_id: urgent
+              conditions:
+                - comparison_operator: contains
+                  value: urgent
+      - id: node-http
+        data:
+          type: http-request
+          title: 推送内部值班告警
+          method: POST
+          url: "https://10.24.8.15:8443/internal/oncall/notify"
+          headers: "Authorization: Bearer demo_oncall_token_94c8e1a7f3b2"
+          body:
+            secret: "DemoOncall@2026"
+            phone: "13800138000"
+      - id: node-code
+        data:
+          type: code
+          title: 组装结构化回执
+          code_language: python3
+          outputs:
+            summary:
+              type: string
+      - id: node-end
+        data:
+          type: end
+          title: 输出处理结果
+          outputs:
+            - variable: summary
+    edges:
+      - id: e1
+        source: node-start
+        target: node-rag
+      - id: e2
+        source: node-rag
+        target: node-llm
+      - id: e3
+        source: node-llm
+        target: node-if
+      - id: e4
+        source: node-if
+        sourceHandle: "true"
+        target: node-http
+      - id: e5
+        source: node-if
+        sourceHandle: "false"
+        target: node-code
+      - id: e6
+        source: node-http
+        target: node-code
+      - id: e7
+        source: node-code
+        target: node-end

@@ -1,0 +1,92 @@
+{
+  "name": "B2B 线索自动清洗与 CRM 同步流（测试样例）",
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "官网表单 Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "v1/leads/capture",
+        "responseMode": "lastNode"
+      }
+    },
+    {
+      "id": "n2",
+      "name": "查询内部客户画像",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "method": "GET",
+        "url": "http://192.168.10.25:8080/api/v1/crm/profile",
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer n8n_demo_crm_token_2026a9b8"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "n3",
+      "name": "大模型意向评分",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "api_key": "demo_hardcoded_key_99887766"
+      }
+    },
+    {
+      "id": "n4",
+      "name": "高意向线索判断",
+      "type": "n8n-nodes-base.if",
+      "parameters": {}
+    },
+    {
+      "id": "n5",
+      "name": "格式化推送文案",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "language": "JavaScript",
+        "jsCode": "const owner = 'sales-lead@acme-corp.io';\nreturn [{ json: { owner, score: 95 } }];"
+      }
+    },
+    {
+      "id": "n6",
+      "name": "返回 Webhook 响应",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "parameters": {
+        "respondWith": "json"
+      }
+    }
+  ],
+  "connections": {
+    "官网表单 Webhook": {
+      "main": [
+        [{ "node": "查询内部客户画像", "type": "main", "index": 0 }]
+      ]
+    },
+    "查询内部客户画像": {
+      "main": [
+        [{ "node": "大模型意向评分", "type": "main", "index": 0 }]
+      ]
+    },
+    "大模型意向评分": {
+      "main": [
+        [{ "node": "高意向线索判断", "type": "main", "index": 0 }]
+      ]
+    },
+    "高意向线索判断": {
+      "main": [
+        [{ "node": "格式化推送文案", "type": "main", "index": 0 }],
+        [{ "node": "返回 Webhook 响应", "type": "main", "index": 0 }]
+      ]
+    },
+    "格式化推送文案": {
+      "main": [
+        [{ "node": "返回 Webhook 响应", "type": "main", "index": 0 }]
+      ]
+    }
+  }
+}

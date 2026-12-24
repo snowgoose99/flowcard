@@ -1,0 +1,65 @@
+<div align="center">
+
+# FlowCard
+
+<p>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-1D1D1F?style=flat-square" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Privacy-100%25%20Local--First-059669?style=flat-square" alt="Local-First" />
+  <img src="https://img.shields.io/badge/Built%20with-Vite%20%2B%20React-4F46E5?style=flat-square" alt="Vite + React" />
+</p>
+
+<p>
+  <strong><a href="./README.md">English</a> | <a href="./README_CN.md">简体中文</a></strong>
+</p>
+
+<p>
+  <strong>将 Dify（<code>.yml</code>）与 n8n（<code>.json</code>）工作流一键转化为极简架构海报、安全体检报告与交接说明书 — 100% 浏览器本地离线运行。</strong>
+</p>
+
+<p>
+  <a href="https://flowcard.vercel.app"><strong>🚀 在线体验（Live Demo）</strong></a>
+</p>
+
+<!-- TODO: Replace with docs/assets/demo.gif -->
+
+</div>
+
+---
+
+## ✨ 核心特性
+
+在团队交接、客户演示或开源分享 AI 工作流时，往往要手动拼截图、肉眼排查密钥、再手写一份交接文档。**FlowCard** 让你把导出的 Dify DSL 或 n8n JSON 直接拖入浏览器，几秒钟内生成可直接外发的脱敏海报与文档，全程不上传任何数据。
+
+- **极简美学拓扑海报导出**：内置动态自动排版引擎，适配任意节点数量（超 12 节点自动折叠防变形），支持浅色/深色双模式与 5 套高质感渐变外壳，一键导出 `2x` 高清 PNG。
+- **6 类敏感信息本地扫描与脱敏导出**：精准检出 API Key / Bearer Token、飞书/钉钉/企微/Slack/Discord Webhook、内网与本地地址、手机号/邮箱及硬编码密钥；支持画布节点红光脉冲定位、一键脱敏预览，并导出结构合法的 `.sanitized.yml/.json` 干净文件。
+- **实时生成 Markdown 交接说明书**：自动汇总基础信息、安全体检结论、反推需配置的 `.env` 环境变量清单，以及覆盖全部节点的完整清单表格，支持一键复制。
+- **100% 浏览器离线运行**：无后端、无埋点、零外部网络请求，敏感配置文件始终留在本地内存中。
+
+---
+
+## ⚖️ 痛点对比
+
+| 对比维度 | 手动拼图 / 手写交接文档 | FlowCard |
+| :--- | :--- | :--- |
+| **耗时成本** | 20–40 分钟截图拼接、打码、手写节点表 | **10 秒内** 拖拽即得 |
+| **隐私安全** | 依赖在线画图或文档工具，存在配置外泄风险 | **100% 浏览器离线**，零网络请求 |
+| **密钥漏删风险** | 深层 JSON/YAML 中的 Token、内网 IP 极易遗漏 | **6 类规则自动扫描** + 精准占位符脱敏导出 |
+| **视觉观感** | 编辑器杂乱边框、缩放模糊、明暗不统一 | **2x 高清架构海报**，浅/深双色 + 5 套渐变外壳 |
+
+---
+
+## 🚀 快速开始
+
+```bash
+git clone https://github.com/snowgoose99/flowcard.git
+cd flowcard
+npm install && npm run dev
+```
+
+> **开箱试玩**：页面已内置 Dify / n8n 演示样例；同时 [`tests/fixtures/`](./tests/fixtures/) 目录内置了带安全测试雷区与多节点排版的真实格式 Dify / n8n 样例文件，可直接拖入左侧上传区体验完整流程。
+
+---
+
+## 📄 开源协议
+
+本项目基于 [MIT License](./LICENSE) 开源。Copyright © 2026 Yu Nov.
