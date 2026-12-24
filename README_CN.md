@@ -20,9 +20,21 @@
   <a href="https://flowcard.vercel.app"><strong>🚀 在线体验（Live Demo）</strong></a>
 </p>
 
-<!-- TODO: Replace with docs/assets/demo.gif -->
+<br />
+
+<img src="./docs/assets/cover.png" alt="FlowCard 封面展示图" width="100%" />
 
 </div>
+
+---
+
+## 🎬 交互演示
+
+> 风险节点红光脉冲定位 → 一键脱敏预览 → 切换「深空石墨」深色海报 → 实时生成 Markdown 交接说明书 → Dify / n8n 双生态切换，全程 100% 浏览器离线运行。
+
+<p align="center">
+  <img src="./docs/assets/demo.gif" alt="FlowCard 交互演示动图" width="100%" />
+</p>
 
 ---
 

@@ -20,9 +20,21 @@
   <a href="https://flowcard.vercel.app"><strong>🚀 Live Demo</strong></a>
 </p>
 
-<!-- TODO: Replace with docs/assets/demo.gif -->
+<br />
+
+<img src="./docs/assets/cover.png" alt="FlowCard Cover Preview" width="100%" />
 
 </div>
+
+---
+
+## 🎬 Interactive Demo
+
+> Risk pulse locator → One-click redacted preview → Dark Graphite poster theme → Real-time Markdown handover doc → Dify & n8n switching — all 100% local in browser.
+
+<p align="center">
+  <img src="./docs/assets/demo.gif" alt="FlowCard Interactive Demo" width="100%" />
+</p>
 
 ---
 
