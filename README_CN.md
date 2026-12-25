@@ -72,6 +72,55 @@ npm install && npm run dev
 
 ---
 
+## Agent Skill
+
+FlowCard 同时提供独立的 Agent Skill 版本（位于 [`skills/flowcard/`](./skills/flowcard/)），支持在兼容的 AI 编程助手及智能体环境（如 Claude Code、Codex、Cursor）中直接分析工作流文件。
+
+无需打开网页界面，即可完成工作流结构解析、Mermaid 架构图生成、敏感信息检查及 Markdown 交接文档生成。
+
+### 功能特性
+
+- Dify（`.yml` / `.yaml`）与 n8n（`.json`）工作流分析
+- Mermaid 架构图生成（`flowchart TD`）
+- 敏感凭证静态检查（默认以 `[REDACTED]` 脱敏）
+- 12 章节结构化 Markdown 交接文档
+- 简体中文（`zh-CN`）与英文（`en`）支持
+
+### 使用方法
+
+直接运行内置独立分析脚本（构建目标 Node.js 18+，无需执行 `npm install`）：
+
+```bash
+# 分析工作流（自动在 reports/<工作流名>-<时间戳>/ 下创建独立目录，避免覆盖旧报告）
+node skills/flowcard/scripts/analyze.mjs path/to/workflow.yml
+
+# 生成简体中文报告
+node skills/flowcard/scripts/analyze.mjs path/to/workflow.yml --lang zh-CN
+
+# 输出到指定目录（默认保护已有报告，需显式传 --overwrite 才允许覆盖）
+node skills/flowcard/scripts/analyze.mjs path/to/workflow.yml --output ./my-report
+
+# 仅输出脱敏后的 JSON 结构化摘要
+node skills/flowcard/scripts/analyze.mjs path/to/workflow.json --format json
+```
+
+如需从源码重新构建、测试并打包独立发布包（`release/flowcard-1.0.0.zip`）：
+
+```bash
+npm run skill:build
+npm run skill:test
+npm run skill:package
+npm run skill:verify
+```
+
+### 隐私说明
+
+内置分析脚本在本地运行，不主动向外部服务发送工作流文件，也不会执行工作流中的代码节点或提示词。
+
+所使用的 AI 助手可能根据自身隐私设置处理相关信息。
+
+---
+
 ## 📄 开源协议
 
 本项目基于 [MIT License](./LICENSE) 开源。Copyright © 2026 Yu Nov.

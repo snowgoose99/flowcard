@@ -1,0 +1,87 @@
+{
+  "name": "Lead Enrichment Demo Workflow",
+  "nodes": [
+    {
+      "id": "n1",
+      "name": "Lead Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "v1/leads/intake",
+        "responseMode": "lastNode"
+      }
+    },
+    {
+      "id": "n2",
+      "name": "Fetch Company Profile",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.example.com/v1/companies/lookup",
+        "authentication": "genericCredentialType"
+      },
+      "retryOnFail": true,
+      "maxTries": 2
+    },
+    {
+      "id": "n3",
+      "name": "Score Lead Intent",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "api_key": "{{ $env.OPENAI_API_KEY }}"
+      }
+    },
+    {
+      "id": "n4",
+      "name": "High Intent Branch",
+      "type": "n8n-nodes-base.if",
+      "parameters": {}
+    },
+    {
+      "id": "n5",
+      "name": "Build CRM Payload",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "language": "JavaScript",
+        "jsCode": "return items.map((item) => ({ json: { status: 'qualified', id: item.json.id } }));"
+      }
+    },
+    {
+      "id": "n6",
+      "name": "Return Webhook Response",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "parameters": {
+        "respondWith": "json"
+      }
+    }
+  ],
+  "connections": {
+    "Lead Intake Webhook": {
+      "main": [
+        [{ "node": "Fetch Company Profile", "type": "main", "index": 0 }]
+      ]
+    },
+    "Fetch Company Profile": {
+      "main": [
+        [{ "node": "Score Lead Intent", "type": "main", "index": 0 }]
+      ]
+    },
+    "Score Lead Intent": {
+      "main": [
+        [{ "node": "High Intent Branch", "type": "main", "index": 0 }]
+      ]
+    },
+    "High Intent Branch": {
+      "main": [
+        [{ "node": "Build CRM Payload", "type": "main", "index": 0 }],
+        [{ "node": "Return Webhook Response", "type": "main", "index": 0 }]
+      ]
+    },
+    "Build CRM Payload": {
+      "main": [
+        [{ "node": "Return Webhook Response", "type": "main", "index": 0 }]
+      ]
+    }
+  }
+}
