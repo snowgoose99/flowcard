@@ -72,6 +72,55 @@ npm install && npm run dev
 
 ---
 
+## Agent Skill
+
+FlowCard is also available as a standalone Agent Skill (`skills/flowcard/`) for compatible AI coding assistants and automation agents (such as Claude Code, Codex, and Cursor).
+
+Analyze workflow exports directly from your development environment without opening the browser interface.
+
+### Features
+
+- Dify (`.yml`, `.yaml`) and n8n (`.json`) workflow analysis
+- Mermaid architecture diagrams (`flowchart TD`)
+- Static credential exposure checks with `[REDACTED]` output
+- Structured 12-section Markdown handover reports
+- English (`en`) and Simplified Chinese (`zh-CN`) support
+
+### Getting Started
+
+Use the bundled standalone script (build target: Node.js 18+, zero runtime `npm install` needed):
+
+```bash
+# Analyze a Dify or n8n workflow (auto-creates reports/<workflow>-<timestamp>/)
+node skills/flowcard/scripts/analyze.mjs path/to/workflow.yml
+
+# Generate a Simplified Chinese report
+node skills/flowcard/scripts/analyze.mjs path/to/workflow.yml --lang zh-CN
+
+# Write to a specific folder (existing reports are protected unless --overwrite is passed)
+node skills/flowcard/scripts/analyze.mjs path/to/workflow.yml --output ./my-report
+
+# Output sanitized JSON summary to stdout
+node skills/flowcard/scripts/analyze.mjs path/to/workflow.json --format json
+```
+
+To rebuild, test, and package the standalone skill archive (`release/flowcard-1.0.0.zip`) from source:
+
+```bash
+npm run skill:build
+npm run skill:test
+npm run skill:package
+npm run skill:verify
+```
+
+### Privacy
+
+The bundled analysis script runs locally without sending workflow files to external services or executing embedded workflow code.
+
+Your AI assistant may process information according to its own privacy settings.
+
+---
+
 ## 📄 License
 
 Distributed under the [MIT License](./LICENSE). Copyright © 2026 Yu Nov.

@@ -1,0 +1,98 @@
+app:
+  name: Customer Support Triage Demo
+  description: Sample Dify workflow demonstrating RAG lookup, LLM classification, conditional routing, and response assembly.
+  mode: workflow
+version: 0.1.5
+workflow:
+  graph:
+    nodes:
+      - id: node-start
+        data:
+          type: start
+          title: Incoming Support Ticket
+          variables:
+            - variable: ticket_id
+              type: string
+              required: true
+            - variable: message
+              type: paragraph
+              required: true
+      - id: node-rag
+        data:
+          type: knowledge-retrieval
+          title: Policy Knowledge Base
+          dataset_ids:
+            - ds-support-faq
+          retrieval_mode: multiple
+      - id: node-llm
+        data:
+          type: llm
+          title: Intent & Priority Classifier
+          model:
+            provider: openai
+            name: gpt-4o-mini
+          prompt_template:
+            - role: system
+              text: "Classify the support ticket priority as urgent or standard using the retrieved FAQ context."
+      - id: node-if
+        data:
+          type: if-else
+          title: Urgent Priority Check
+          cases:
+            - case_id: urgent
+              conditions:
+                - comparison_operator: contains
+                  value: urgent
+      - id: node-http
+        data:
+          type: http-request
+          title: Notify On-Call Escalation
+          method: POST
+          url: "https://api.example.com/v1/escalations"
+          authorization:
+            type: api-key
+            config:
+              api_key: "{{env.ESCALATION_API_KEY}}"
+          retry_config:
+            retry_enabled: true
+            max_retries: 2
+      - id: node-code
+        data:
+          type: code
+          title: Format Ticket Summary
+          code_language: python3
+          code: "def main(summary: str) -> dict:\n    return {'result': summary.strip()}\n"
+          outputs:
+            result:
+              type: string
+      - id: node-end
+        data:
+          type: end
+          title: Return Response
+          outputs:
+            - variable: result
+              value_type: string
+    edges:
+      - id: e1
+        source: node-start
+        target: node-rag
+      - id: e2
+        source: node-rag
+        target: node-llm
+      - id: e3
+        source: node-llm
+        target: node-if
+      - id: e4
+        source: node-if
+        sourceHandle: "true"
+        target: node-http
+      - id: e5
+        source: node-if
+        sourceHandle: "false"
+        target: node-code
+      - id: e6
+        source: node-http
+        target: node-code
+      - id: e7
+        source: node-code
+        target: node-end
